@@ -1,15 +1,19 @@
 package br.com.zenon;
 
 import br.com.zenon.model.Transaction;
-import br.com.zenon.model.TransactionCustomer;
-import br.com.zenon.model.TransactionType;
 
-import java.math.BigDecimal;
+import java.io.IOException;
+import java.util.List;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    void main() {
+    void main() throws IOException {
+        var ingestor = new TransactionIngestor("PS_20174392719_1491204439457_log.csv");
+        List<Transaction> transactionList = ingestor.ingest();
+        transactionList.stream().limit(10).forEach(IO::println);
+
+/* PROJETO PRÁTICO - RESOLUÇÃO TAREFA 02 - modelagem dos dados
         var t1 = new Transaction(1, TransactionType.PAYMENT, new BigDecimal("9839.64"),
                     new TransactionCustomer("C1231006815", new BigDecimal("170136.0"), new BigDecimal("160296.36")),
                     new TransactionCustomer("M1979787155", new BigDecimal("0.0"), new BigDecimal("0.0")),
@@ -20,6 +24,6 @@ public class Main {
                     true, false);
 
         IO.println(t1);
-        IO.println(t2);
+        IO.println(t2);*/
     }
 }
