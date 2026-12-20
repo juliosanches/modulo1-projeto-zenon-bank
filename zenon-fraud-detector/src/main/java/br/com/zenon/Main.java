@@ -9,9 +9,11 @@ import java.util.List;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     void main() throws IOException {
-        var ingestor = new TransactionIngestor("PS_20174392719_1491204439457_log.csv");
+//        var ingestor = new TransactionIngestor("PS_20174392719_1491204439457_log.csv");
+        var ingestor = new TransactionIngestor("paysim_with_bad_data.csv");
         List<Transaction> transactionList = ingestor.ingest();
         transactionList.stream().limit(10).forEach(IO::println);
+        IO.println("Size: " + transactionList.size());
 
 /* PROJETO PRÁTICO - RESOLUÇÃO TAREFA 02 - modelagem dos dados
         var t1 = new Transaction(1, TransactionType.PAYMENT, new BigDecimal("9839.64"),
